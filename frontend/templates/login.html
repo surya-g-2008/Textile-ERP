@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Textile ERP | Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="left-section">
+            <div class="brand">
+                <h1>TEXTILE ERP</h1>
+                <p>Smarter Textile Management</p>
+            </div>
+
+            <div class="welcome">
+                <h2>Manage your textile business<br>with confidence.</h2>
+                <p>
+                    A centralized workspace for managing production,
+                    inventory, employees and customers.
+                </p>
+            </div>
+
+            <div class="left-footer">
+                <p>Textile ERP Management System</p>
+            </div>
+        </div>
+
+
+        <div class="right-section">
+
+            <div class="login-box">
+
+                <div class="mobile-brand">
+                    <h2>TEXTILE ERP</h2>
+                </div>
+
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Sign in to access your account</p>
+
+
+                <div class="mode-selector">
+
+                    <button id="adminBtn" class="mode-btn active">
+                        Admin
+                    </button>
+
+                    <button id="userBtn" class="mode-btn">
+                        User
+                    </button>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-container">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-options">
+
+                        <label class="remember">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <button type="submit" id="loginBtn">
+                        Sign In
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+
+                <button class="google-btn" type="button" id="googleBtn">
+                    <span class="google-icon">G</span>
+                    Sign in with Google
+                </button>
+
+                <p class="footer-text">
+                    Secure access to your Textile ERP workspace.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>
