@@ -9,57 +9,32 @@ const password = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const loginButton = document.getElementById("loginBtn");
 const message = document.getElementById("message");
-
 const googleButton = document.getElementById("googleBtn");
 
 let loginMode = "admin";
 
-
 // SELECT LOGIN MODE
-
-adminButton.addEventListener("click", function () {
-
+adminButton?.addEventListener("click", function () {
     loginMode = "admin";
-
     adminButton.classList.add("active");
-    userButton.classList.remove("active");
-
+    userButton?.classList.remove("active");
 });
 
-
-userButton.addEventListener("click", function () {
-
+userButton?.addEventListener("click", function () {
     loginMode = "user";
-
     userButton.classList.add("active");
-    adminButton.classList.remove("active");
-
+    adminButton?.classList.remove("active");
 });
-
 
 // SHOW / HIDE PASSWORD
-
-togglePassword.addEventListener("click", function () {
-
-    if (password.type === "password") {
-
-        password.type = "text";
-        togglePassword.textContent = "Hide";
-
-    } else {
-
-        password.type = "password";
-        togglePassword.textContent = "Show";
-
-    }
-
+togglePassword?.addEventListener("click", function () {
+    password.type = password.type === "password" ? "text" : "password";
+    togglePassword.textContent =
+        password.type === "password" ? "Show" : "Hide";
 });
 
-
 // LOGIN API
-
-loginForm.addEventListener("submit", async function (event) {
-
+loginForm?.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     message.textContent = "";
@@ -67,75 +42,55 @@ loginForm.addEventListener("submit", async function (event) {
     loginButton.textContent = "Signing in...";
 
     try {
-
         const response = await fetch("/api/auth/login", {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
-
                 email: email.value.trim(),
                 password: password.value,
                 login_mode: loginMode
-
             })
-
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-
             message.style.color = "red";
             message.textContent = data.message || "Login failed.";
-
             return;
-
         }
 
         message.style.color = "green";
         message.textContent = "Login successful!";
 
-        const role = data.user.role;
+        const dashboard = {
+            admin: "/admin/dashboard",
+            customer: "/user/home"
+        };
 
-        if (role === "admin") {
+        const destination = dashboard[data.user.role];
 
-            window.location.href = "/admin/dashboard";
-
-        } else if (role === "employee") {
-
-            window.location.href = "/employee/dashboard";
-
-        } else if (role === "customer") {
-
-            window.location.href = "/customer/dashboard";
-
+        if (destination) {
+            window.location.href = destination;
+        } else {
+            message.style.color = "red";
+            message.textContent = "Invalid user role.";
         }
 
     } catch (error) {
-
+        console.error("Login error:", error);
         message.style.color = "red";
         message.textContent = "Unable to connect to server.";
-
     } finally {
-
         loginButton.disabled = false;
         loginButton.textContent = "Sign In";
-
     }
-
 });
 
-
-// GOOGLE SIGN-IN - FIREBASE WILL BE ADDED LATER
-
-googleButton.addEventListener("click", function () {
-
+// GOOGLE SIGN-IN
+googleButton?.addEventListener("click", function () {
     message.style.color = "#777";
     message.textContent = "Google Sign-In will be available soon.";
-
 });

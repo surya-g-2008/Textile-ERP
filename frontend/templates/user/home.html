@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Loom | Kids Fashion</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- TOP OFFER -->
+    <div class="offer-bar">
+        Free delivery on orders above ₹999
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="/user/home" class="logo">Little<span>Loom</span></a>
+
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="productSearch"
+                   placeholder="Search kids clothing...">
+        </div>
+
+        <div class="nav-actions">
+            <button id="profileBtn" aria-label="Profile">
+                <i data-lucide="user-round"></i>
+                <span>Account</span>
+            </button>
+
+            <button id="cartBtn" aria-label="Shopping cart">
+                <i data-lucide="shopping-bag"></i>
+                <span>Cart</span>
+                <b id="cartCount">0</b>
+            </button>
+
+            <button id="logoutBtn" aria-label="Logout">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-nav">
+        <button class="category active" data-category="All">All</button>
+        <button class="category" data-category="Boys">Boys</button>
+        <button class="category" data-category="Girls">Girls</button>
+        <button class="category" data-category="Infants">Infants</button>
+        <button class="category" data-category="T-Shirts">T-Shirts</button>
+        <button class="category" data-category="Dresses">Dresses</button>
+        <button class="category" data-category="Bottomwear">Bottomwear</button>
+    </nav>
+
+    <main>
+
+        <!-- HERO BANNER -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">NEW COLLECTION 2026</span>
+                <h1>Little Styles.<br>Big Smiles.</h1>
+                <p>Comfortable and adorable outfits for your little ones.</p>
+                <button id="shopNowBtn">Explore Collection →</button>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">Kids<br>Fashion</div>
+            </div>
+        </section>
+
+        <!-- CATEGORY CARDS -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Shop by Category</h2>
+                    <p>Find something special for every little one.</p>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <button class="category-card" data-category="Boys">
+                    <span>👕</span>
+                    <strong>Boys Wear</strong>
+                </button>
+
+                <button class="category-card" data-category="Girls">
+                    <span>👗</span>
+                    <strong>Girls Wear</strong>
+                </button>
+
+                <button class="category-card" data-category="Infants">
+                    <span>🧸</span>
+                    <strong>Infant Wear</strong>
+                </button>
+
+                <button class="category-card" data-category="Bottomwear">
+                    <span>👖</span>
+                    <strong>Bottomwear</strong>
+                </button>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="section" id="productsSection">
+
+            <div class="section-heading product-heading">
+                <div>
+                    <h2>Popular Products</h2>
+                    <p>Explore our latest kids collection.</p>
+                </div>
+
+                <select id="sortProducts">
+                    <option value="default">Sort By</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+
+                <article class="product-card"
+                         data-name="Cotton T Shirt"
+                         data-category="Boys"
+                         data-price="349">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600"
+                             alt="Kids cotton T-shirt">
+                        <span class="product-tag">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <small>Boys Wear</small>
+                        <h3>Cotton T-Shirt</h3>
+                        <div class="product-bottom">
+                            <strong>₹349</strong>
+                            <button class="add-cart" data-name="Cotton T-Shirt" data-price="349">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card"
+                         data-name="Floral Frock"
+                         data-category="Girls"
+                         data-price="599">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"
+                             alt="Girls floral dress">
+                    </div>
+                    <div class="product-info">
+                        <small>Girls Wear</small>
+                        <h3>Floral Frock</h3>
+                        <div class="product-bottom">
+                            <strong>₹599</strong>
+                            <button class="add-cart" data-name="Floral Frock" data-price="599">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card"
+                         data-name="Kids Denim Jeans"
+                         data-category="Bottomwear"
+                         data-price="699">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600"
+                             alt="Kids fashion outfit">
+                    </div>
+                    <div class="product-info">
+                        <small>Bottomwear</small>
+                        <h3>Kids Denim Jeans</h3>
+                        <div class="product-bottom">
+                            <strong>₹699</strong>
+                            <button class="add-cart" data-name="Kids Denim Jeans" data-price="699">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card"
+                         data-name="Baby Cotton Set"
+                         data-category="Infants"
+                         data-price="449">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600"
+                             alt="Baby clothing">
+                    </div>
+                    <div class="product-info">
+                        <small>Infant Wear</small>
+                        <h3>Baby Cotton Set</h3>
+                        <div class="product-bottom">
+                            <strong>₹449</strong>
+                            <button class="add-cart" data-name="Baby Cotton Set" data-price="449">
+                                <i data-lucide="plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No products found.
+            </p>
+
+        </section>
+
+        <!-- PROMOTION -->
+        <section class="promo-banner">
+            <div>
+                <span>LIMITED TIME OFFER</span>
+                <h2>Refresh Their Wardrobe!</h2>
+                <p>Discover adorable styles at amazing prices.</p>
+            </div>
+            <button id="promoShopBtn">Shop Now →</button>
+        </section>
+
+    </main>
+
+    <!-- CART DRAWER -->
+    <div class="overlay" id="cartOverlay"></div>
+
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Shopping Cart</h2>
+            <button id="closeCart" aria-label="Close cart">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total</strong>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+            <button id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <h2>Little<span>Loom</span></h2>
+        <p>Making childhood more colourful, one outfit at a time.</p>
+        <small>© 2026 Little Loom. All rights reserved.</small>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/user.js') }}"></script>
+</body>
+</html>
