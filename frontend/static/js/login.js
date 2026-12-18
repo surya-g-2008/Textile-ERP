@@ -65,18 +65,11 @@ loginForm?.addEventListener("submit", async function (event) {
         message.style.color = "green";
         message.textContent = "Login successful!";
 
-        const dashboard = {
-            admin: "/admin/dashboard",
-            customer: "/user/home"
-        };
-
-        const destination = dashboard[data.user.role];
-
-        if (destination) {
-            window.location.href = destination;
+        if (data.redirect) {
+            window.location.href = data.redirect;
         } else {
-            message.style.color = "red";
-            message.textContent = "Invalid user role.";
+             message.style.color = "red";
+             message.textContent = "Invalid redirect URL.";
         }
 
     } catch (error) {

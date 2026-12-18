@@ -23,35 +23,31 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+  
     // SIDEBAR MENU ACTIVE STATE
-    document.querySelectorAll(".menu-item").forEach(item => {
+document.querySelectorAll(".menu-item").forEach(item => {
 
-        item.addEventListener("click", function (event) {
-            event.preventDefault();
+    item.addEventListener("click", function () {
 
-            document.querySelectorAll(".menu-item").forEach(link => {
-                link.classList.remove("active");
-            });
-
-            this.classList.add("active");
-
-            if (window.innerWidth <= 850) {
-                sidebar.classList.remove("open");
-            }
-
-            const moduleName = this.querySelector("span").textContent;
-
-            if (moduleName !== "Dashboard") {
-                alert(moduleName + " module will be developed next.");
-            }
+        document.querySelectorAll(".menu-item").forEach(link => {
+            link.classList.remove("active");
         });
+
+        this.classList.add("active");
+
+        if (window.innerWidth <= 850) {
+            sidebar.classList.remove("open");
+        }
 
     });
 
+});
+
 
     // SALES CHART
-    const chartCanvas = document.getElementById("salesChart");
 
+    const chartCanvas = document.getElementById("salesChart");
+    if(chartCanvas) {
     const chartLabels = {
         week: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         month: ["Week 1", "Week 2", "Week 3", "Week 4"],
@@ -114,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     });
-
+    }
 
     // CHART PERIOD FILTER
     document.getElementById("salesPeriod").addEventListener("change", function () {

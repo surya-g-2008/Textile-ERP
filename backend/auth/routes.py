@@ -1,62 +1,52 @@
+
 from flask import Blueprint, request, jsonify, session
 from sqlalchemy import text
 from backend.database.connection import db
 
-# Create Blueprint BEFORE defining routes
+# Create authentication blueprint
 auth = Blueprint("auth", __name__, url_prefix="/api/auth")
-
 
 @auth.route("/login", methods=["POST"])
 def login():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True) or request.form
 
-    email = data.get("email", "").strip()
-    password = data.get("password", "")
-    login_mode = data.get("login_mode", "")
+    email = data.get("email")
+    password = data.get("password")
 
     if not email or not password:
-        return jsonify({"message": "Enter email and password"}), 400
-
-    if login_mode not in ("admin", "user"):
-        return jsonify({"message": "Invalid login mode"}), 400
-
-    table = "admin" if login_mode == "admin" else "user"
-    role = "admin" if login_mode == "admin" else "customer"
+        return jsonify({"message": "Email and password are required"}), 400
 
     try:
-        query = text(f"""
+        query = text("""
             SELECT Email, Password
-            FROM `{table}`
-            WHERE Email = :email
-            LIMIT 1
+            FROM admin
+            WHERE Email = :email AND Password = :password
         """)
 
-        with db.engine.connect() as connection:
-            account = connection.execute(
-                query, {"email": email}
-            ).mappings().first()
+        result = db.session.execute(
+            query,
+            {"email": email, "password": password}
+        ).fetchone()
 
-        if not account or account["Password"] != password:
-            return jsonify({"message": "Invalid email or password"}), 401
+        if result:
+            session["role"] = "admin"
+            session["email"] = email
 
-        session.clear()
-        session["email"] = account["Email"]
-        session["role"] = role
+            return jsonify({
+                "message": "Login successful",
+                "role": "admin",
+                "redirect": "/admin/dashboard"
+            }), 200
 
-        return jsonify({
-            "message": "Login successful",
-            "user": {
-                "email": account["Email"],
-                "role": role
-            }
-        }), 200
+        return jsonify({"message": "Invalid email or password"}), 401
 
     except Exception as e:
+        db.session.rollback()
         print("Login error:", e)
-        return jsonify({"message": "Server error"}), 500
+        return jsonify({"message": "Database error"}), 500
 
 
 @auth.route("/logout", methods=["POST"])
 def logout():
     session.clear()
-    return jsonify({"message": "Logged out"}), 200
+    return jsonify({"message": "Logged out successfully"}), 200
